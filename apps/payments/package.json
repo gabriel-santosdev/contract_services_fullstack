@@ -1,0 +1,12 @@
+{
+  "name": "@contrata/payments",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/handler.ts --bundle --platform=node --target=node22 --outfile=dist/handler.js --sourcemap"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "3.1194.0",
+    "@aws-sdk/lib-dynamodb": "3.1194.0"
+  }
+}

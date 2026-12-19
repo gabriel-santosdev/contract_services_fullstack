@@ -1,0 +1,19 @@
+{
+  "name": "@contrata/core",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/server.ts src/worker.ts src/migrate.ts --bundle --platform=node --target=node22 --external:pg-native --outdir=dist --sourcemap"
+  },
+  "dependencies": {
+    "@aws-sdk/client-sqs": "3.1194.0",
+    "@fastify/cookie": "11.1.6",
+    "@fastify/rate-limit": "11.3.0",
+    "fastify": "5.12.10",
+    "jose": "6.3.1",
+    "kysely": "0.29.10",
+    "pg": "8.23.1",
+    "pino": "10.4.0",
+    "zod": "4.6.7"
+  }
+}

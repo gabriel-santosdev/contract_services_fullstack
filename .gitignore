@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+.local/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
+.env
+.terraform/
+*.tfstate*
+*.tfvars
+
+# Gerado automaticamente pelo next dev
+apps/web/AGENTS.md
