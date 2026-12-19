@@ -4,7 +4,7 @@ Plataforma de contratação de serviços. O cliente pede, o prestador aceita, o 
 
 É um projeto de estudo. **Nada se conecta à AWS e nenhum valor é cobrado:** as filas (SQS) e o DynamoDB são emulados na sua máquina, e o gateway de pagamento é simulado.
 
-Este README explica **como cada parte funciona**. O **porquê** das escolhas, com alternativas e trade-offs, está em [docs/DECISOES.md](docs/DECISOES.md).
+Este README explica **como cada parte funciona**. O **porquê** das escolhas, com alternativas e trade-offs, está em [docs/DECISOES.md](docs/DECISOES.md). Para que serve cada serviço da AWS e quando usar, em [docs/AWS.md](docs/AWS.md).
 
 **Índice:**
 [Rodar](#rodar) ·
@@ -95,7 +95,7 @@ scripts/       ambiente local e emulador de SQS
 tests/         testes de integração
 e2e/           testes no navegador
 infra/         Terraform de estudo, nunca aplicado
-docs/          decisões de arquitetura
+docs/          decisões de arquitetura e guia de AWS
 ```
 
 ---
@@ -284,7 +284,7 @@ O código usa o SDK oficial da AWS e não sabe que fala com um emulador. A difer
 
 ### Infraestrutura (`infra`)
 
-Mostra como o sistema rodaria na AWS. **Não execute `terraform apply`: criaria recursos pagos.**
+Mostra como o sistema rodaria na AWS. O [guia de AWS](docs/AWS.md) explica cada serviço, quando usar e por que foi escolhido. **Não execute `terraform apply`: criaria recursos pagos.**
 
 | Arquivo | Conteúdo |
 | --- | --- |
@@ -411,6 +411,7 @@ Os nomes dos testes estão em português e servem como lista do que o sistema ga
 4. [process-payment.ts](apps/payments/src/process-payment.ts): como não cobrar duas vezes.
 5. [saga.test.ts](tests/saga.test.ts): tudo funcionando junto.
 6. [docs/DECISOES.md](docs/DECISOES.md): os porquês e as perguntas de entrevista.
+7. [docs/AWS.md](docs/AWS.md): Lambda, SQS, ECS, DynamoDB e os outros serviços.
 
 **Exercício:** apague a linha `.where('version', '=', contract.version)` em `contracts.ts` e rode `npm test` algumas vezes. Veja qual teste quebra e explique por quê. Depois, desfaça.
 

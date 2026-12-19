@@ -1,6 +1,8 @@
 # Decisões de arquitetura
 
-Cada decisão traz o problema, a escolha, o que foi descartado, o preço pago e **quando mudar de ideia**. Esta última parte é a mais importante: uma arquitetura serve a um contexto, e o contexto muda.
+Cada decisão traz o problema, a escolha, o que foi descartado, o preço pago e **quando mudar de ideia**. Para entender cada serviço da AWS, veja o [guia de AWS](AWS.md).
+
+"Quando mudar de ideia" é a parte mais importante: uma arquitetura serve a um contexto, e o contexto muda.
 
 1. [Dois serviços de backend, não dez](#1-dois-serviços-de-backend-não-dez)
 2. [ECS para a API, Lambda para pagamentos](#2-ecs-para-a-api-lambda-para-pagamentos)
