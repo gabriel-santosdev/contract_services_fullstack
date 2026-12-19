@@ -234,11 +234,11 @@ Nada disto está implementado:
 - **Estorno e disputa.** Depois de pago, só existe concluir. Seria o próximo passo de um produto real.
 - **Conciliação.** Um processo diário que compara os pagamentos com o gateway e acha contratos parados. Hoje só o alarme da DLQ avisa.
 - **Repasse ao prestador e notificações.**
-- **Publicação automática (CD).** O CI está descrito, mas não há deploy, porque não há ambiente.
+- **Publicação automática (CD).** O CI roda, mas não há deploy, porque não há ambiente.
 - **Rastreamento distribuído** com OpenTelemetry. O `correlationId` nos logs cobre o básico.
 - **LGPD.** Exportação e exclusão de dados pessoais.
 
-O Terraform passa em `terraform validate`, que confere a sintaxe e os tipos, mas **nunca foi aplicado**. O `Dockerfile` **não foi construído**. O workflow de CI **não foi executado**.
+O Terraform passa em `terraform validate`, que confere a sintaxe e os tipos, mas **nunca foi aplicado**. O `Dockerfile` **não foi construído**. O CI roda no GitHub a cada push na `main` e em pull requests.
 
 ## A vaga e o código
 

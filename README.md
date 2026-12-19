@@ -416,4 +416,4 @@ Os nomes dos testes estão em português e servem como lista do que o sistema ga
 
 ## Limites do projeto
 
-Estorno, conciliação, repasse ao prestador, notificações e deploy automático não existem. O Terraform foi validado, mas nunca aplicado; o `Dockerfile` e o CI nunca foram executados. A lista completa está em [DECISOES.md](docs/DECISOES.md#o-que-ficou-de-fora).
+Estorno, conciliação, repasse ao prestador, notificações e deploy automático não existem. O Terraform foi validado, mas nunca aplicado; o `Dockerfile` nunca foi construído. A lista completa está em [DECISOES.md](docs/DECISOES.md#o-que-ficou-de-fora).
