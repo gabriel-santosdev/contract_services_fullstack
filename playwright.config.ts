@@ -8,7 +8,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   workers: 2,
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: 'http://localhost:3100',
     trace: 'retain-on-failure',
     // Na sua máquina usa o Chrome já instalado; o CI baixa o Chromium.
     channel: process.env.CI ? undefined : 'chrome',
@@ -19,7 +19,7 @@ export default defineConfig({
   ],
   webServer: {
     command: 'node scripts/dev.mjs --built',
-    url: 'http://localhost:3000/api/health',
+    url: 'http://localhost:3100/api/health',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },

@@ -1,4 +1,9 @@
 'use client';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import Typography from '@mui/material/Typography';
 import { useRouter } from 'next/navigation';
 import { useRef, type FormEvent } from 'react';
 import { send } from '@/lib/client';
@@ -22,12 +27,23 @@ export function RequestForm({ serviceId }: { serviceId: string }) {
     });
   }
   return (
-    <form className="stack" onSubmit={onSubmit}>
-      <label htmlFor="message">Conte o que você precisa</label>
-      <textarea id="message" name="message" rows={4} required minLength={10} maxLength={1000} />
-      <p className="muted">A cobrança só acontece se o prestador aceitar.</p>
-      {error && <p role="alert">{error}</p>}
-      <button disabled={disabled}>{pending ? 'Enviando…' : 'Solicitar contratação'}</button>
-    </form>
+    <Stack component="form" spacing={2} onSubmit={onSubmit}>
+      <TextField
+        id="message"
+        name="message"
+        label="Conte o que você precisa"
+        multiline
+        rows={5}
+        required
+        slotProps={{ htmlInput: { minLength: 10, maxLength: 1000 } }}
+      />
+      {error && <Alert severity="error">{error}</Alert>}
+      <Button type="submit" variant="contained" size="large" loading={pending} disabled={disabled}>
+        Solicitar contratação
+      </Button>
+      <Typography variant="body2" color="textSecondary">
+        A cobrança só acontece se o prestador aceitar.
+      </Typography>
+    </Stack>
   );
 }

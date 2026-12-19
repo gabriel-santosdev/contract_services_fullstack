@@ -49,7 +49,7 @@ Abra http://localhost:3000. As duas contas usam a senha `demo12345`:
 | --- | --- |
 | `npm run dev` | Sobe tudo |
 | `npm test` | Testes unitários e de integração, em um ambiente temporário |
-| `npm run e2e` | Faz o build e testa no navegador (usa o Chrome instalado; pare o `npm run dev` antes) |
+| `npm run e2e` | Faz o build e testa no navegador (usa o Chrome instalado, com portas e banco próprios) |
 | `npm run typecheck` | Verifica os tipos |
 | `npm run build` | Gera os pacotes de produção |
 
@@ -255,6 +255,10 @@ Há dois tipos de componente:
 | [lib/client.ts](apps/web/src/lib/client.ts) | **Escrita**, feita pelo navegador |
 | [lib/use-submit.ts](apps/web/src/lib/use-submit.ts) | Controla "enviando", erro e botão desabilitado |
 | [lib/labels.ts](apps/web/src/lib/labels.ts) | Textos de cada estado e ação |
+| [theme/theme.ts](apps/web/src/theme/theme.ts) | Cores, fonte e formas do MUI, nos temas claro e escuro |
+| [components](apps/web/src/components) | Peças reutilizadas: cabeçalho, cards, selo de estado |
+
+**O visual usa MUI.** As telas pedem cores pelo nome (`primary.main`), e o tema decide o valor. Para mudar a identidade do site, basta editar `theme.ts`. O porquê do MUI e o seu custo estão na [decisão 12](docs/DECISOES.md#12-mui-para-a-interface).
 
 Depois de cada escrita, `router.refresh()` pede a página de novo ao servidor. Por isso não há Redux nem cache no navegador para manter sincronizado.
 
@@ -395,7 +399,7 @@ Os nomes dos testes estão em português e servem como lista do que o sistema ga
 
 | Sintoma | O que fazer |
 | --- | --- |
-| `EADDRINUSE` | Uma porta está ocupada, provavelmente por outro `npm run dev`. Encerre o outro. Portas usadas: 3000, 3001, 8009, 9324 e 54329 |
+| `EADDRINUSE` | Uma porta está ocupada, provavelmente por outro `npm run dev`. Encerre o outro. Portas usadas: 3000, 3001, 8009, 9324 e 54329 (nos testes E2E: 3100, 3101, 8109, 9424 e 54429) |
 | Quero recomeçar do zero | Pare tudo e apague a pasta `.local/` |
 | O Postgres não inicia no Windows | Não use o terminal como administrador: o PostgreSQL se recusa a rodar assim |
 | "Muitas tentativas" ao entrar | Espere um minuto |

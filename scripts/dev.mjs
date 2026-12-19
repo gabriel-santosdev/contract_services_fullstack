@@ -8,8 +8,12 @@ import { startLocalCloud } from './local-cloud.mjs';
 const built = process.argv.includes('--built');
 const root = fileURLToPath(new URL('..', import.meta.url));
 const require = createRequire(import.meta.url);
-const cloud = await startLocalCloud({ dataDir: `${root}.local/postgres`, ports: { postgres: 54329, sqs: 9324, dynamo: 8009 } });
-const env = { ...process.env, ...cloud.env, PORT: '3001', API_URL: 'http://127.0.0.1:3001' };
+// Portas e banco próprios para os testes: eles rodam sem parar o `npm run dev` nem mexer nos seus dados.
+const { web, api, ...ports } = built
+  ? { web: 3100, api: 3101, postgres: 54429, sqs: 9424, dynamo: 8109 }
+  : { web: 3000, api: 3001, postgres: 54329, sqs: 9324, dynamo: 8009 };
+const cloud = await startLocalCloud({ dataDir: `${root}.local/${built ? 'postgres-e2e' : 'postgres'}`, ports });
+const env = { ...process.env, ...cloud.env, PORT: String(api), API_URL: `http://127.0.0.1:${api}` };
 
 const core = (name) => (built ? [`apps/core/dist/${name}.js`] : ['--import', 'tsx', `apps/core/src/${name}.ts`]);
 const run = (args, cwd = root) => spawn(process.execPath, args, { cwd, env, stdio: 'inherit' });
@@ -40,7 +44,7 @@ children.push(
   run(core('server')),
   run(core('worker')),
   run(['--import', 'tsx', 'apps/payments/src/local.ts']),
-  run([require.resolve('next/dist/bin/next'), built ? 'start' : 'dev', '--port', '3000'], `${root}apps/web`),
+  run([require.resolve('next/dist/bin/next'), built ? 'start' : 'dev', '--port', String(web)], `${root}apps/web`),
 );
 // Ambiente pela metade confunde: se uma parte morre, tudo para.
 for (const child of children) child.on('exit', (code) => stop(code ?? 1));

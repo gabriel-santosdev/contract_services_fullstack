@@ -1,12 +1,16 @@
-import Link from 'next/link';
+import Button from '@mui/material/Button';
+import { EmptyState } from '@/components/empty-state';
+import Link from '@/components/link';
 
 export default function NotFound() {
+  const action = (
+    <Button component={Link} href="/" variant="contained">
+      Ver serviços
+    </Button>
+  );
   return (
-    <section className="narrow">
-      <h1>Não encontramos esta página</h1>
-      <p>
-        O endereço pode estar errado ou o serviço foi pausado. <Link href="/">Ver serviços</Link>
-      </p>
-    </section>
+    <EmptyState title="Não encontramos esta página" titleAs="h1" action={action}>
+      O endereço pode estar errado ou o serviço foi pausado.
+    </EmptyState>
   );
 }

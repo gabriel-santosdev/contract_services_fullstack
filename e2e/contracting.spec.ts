@@ -70,3 +70,21 @@ test('formulário não pode ser enviado antes de a página estar pronta, o que p
   await page.goto('/entrar');
   await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeDisabled();
 });
+
+test('o prestador publica um serviço e depois pausa', async ({ browser }) => {
+  const title = `Serviço novo ${crypto.randomUUID().slice(0, 8)}`;
+  const provider = await signIn(browser, 'prestador@demo.dev');
+  await provider.goto('/meus-servicos');
+  await provider.getByRole('button', { name: 'Publicar serviço' }).click();
+  await provider.getByLabel('Título').fill(title);
+  await provider.getByLabel('Preço').fill('19.99');
+  await provider.getByLabel('Descrição').fill('Uma descrição com mais de vinte caracteres.');
+  await provider.getByRole('button', { name: 'Publicar', exact: true }).click();
+
+  const item = provider.getByRole('listitem').filter({ hasText: title });
+  await expect(item).toContainText('19,99');
+  await item.getByRole('switch').click();
+  await expect(item).toContainText('Pausado');
+  await provider.goto(`/?q=${encodeURIComponent(title)}`);
+  await expect(provider.getByText('Nenhum serviço encontrado')).toBeVisible();
+});

@@ -15,6 +15,7 @@ Cada decisão traz o problema, a escolha, o que foi descartado, o preço pago e 
 9. [Sessão em cookie com JWT](#9-sessão-em-cookie-com-jwt)
 10. [Testes contra banco de verdade](#10-testes-contra-banco-de-verdade)
 11. [Ambiente local sem Docker](#11-ambiente-local-sem-docker)
+12. [MUI para a interface](#12-mui-para-a-interface)
 
 No fim: [escolhas menores](#escolhas-menores), [o que ficou de fora](#o-que-ficou-de-fora), [a vaga e o código](#a-vaga-e-o-código) e [perguntas de entrevista](#perguntas-de-entrevista).
 
@@ -167,7 +168,7 @@ stateDiagram-v2
 
 **Escolha.** As páginas leem dados no servidor. Só o que tem interação, como formulários e botões, vira JavaScript no navegador.
 
-**Por quê.** O catálogo precisa aparecer em buscadores e abrir rápido em celular modesto. De quebra, não é preciso uma biblioteca de cache no cliente: depois de uma ação, `router.refresh()` busca a página de novo.
+**Por quê.** O catálogo precisa aparecer em buscadores e abrir rápido em celular modesto. Também não é preciso uma biblioteca de cache no cliente: depois de uma ação, `router.refresh()` busca a página de novo.
 
 **Filtros na URL.** A busca pode ser compartilhada, o botão voltar funciona e ela roda até sem JavaScript.
 
@@ -198,7 +199,7 @@ stateDiagram-v2
 | Unitário | regras do contrato | é lógica pura, muito rápido de testar |
 | Integração | API com PostgreSQL real | concorrência e `UNIQUE` não existem em um mock |
 | Saga | os dois serviços conversando pelas filas | é onde os sistemas distribuídos quebram |
-| E2E | quatro fluxos no navegador | caros, então só o que não pode parar |
+| E2E | cinco fluxos no navegador | caros, então só o que não pode parar |
 
 **Sem interface de repositório para o PostgreSQL.** É comum abstrair o banco "para poder trocar". Essa troca quase nunca acontece, e a abstração esconde justamente `SKIP LOCKED` e transações. Interface só existe no gateway de pagamento, onde a segunda implementação é certa.
 
@@ -213,6 +214,26 @@ stateDiagram-v2
 **Por quê.** O código usa o SDK oficial da AWS e não sabe que está falando com um emulador: só muda a variável `AWS_ENDPOINT_URL_SQS`, que o próprio SDK lê. Não há `if (local)` em lugar nenhum.
 
 **Preço.** O emulador cobre só o que o projeto usa. Permissões, cotas e latência real não aparecem aqui. Em um produto, um ambiente de homologação na AWS seria obrigatório antes de publicar.
+
+## 12. MUI para a interface
+
+**Escolha.** Componentes do MUI, com um tema próprio em [theme.ts](../apps/web/src/theme/theme.ts). A primeira versão usava só CSS.
+
+**Por quê.** Diálogo, menu, seletor e campo de formulário parecem simples, mas exigem cuidado com foco, teclado e leitor de tela. O MUI já resolve isso, e o tempo vai para o produto.
+
+**O preço, medido.** O JavaScript baixado na página inicial foi de **140 KB para 234 KB** (comprimido, primeira visita, build de produção). É um aumento de 67%, sentido em celular lento. Só foi aceito porque as páginas continuam chegando prontas do servidor: dá para ler e buscar antes de o JavaScript terminar.
+
+**Como o custo foi contido**
+
+- As páginas seguem como componentes de servidor. Só formulários, menus e botões de ação têm código próprio no navegador.
+- Cada componente é importado pelo próprio caminho (`@mui/material/Button`).
+- A fonte sai do próprio site, sem depender de outro servidor.
+
+**Tema escuro com variáveis CSS.** O servidor não sabe qual tema a pessoa usa. Com variáveis, o HTML é o mesmo para os dois, e um script mínimo escolhe antes da primeira pintura, sem clarão branco.
+
+**Descartado.** Tailwind com componentes sem estilo (como Radix) gera menos JavaScript, mas pede mais trabalho de design. Seria a minha escolha para uma página pública em que cada KB conta.
+
+**Quando mudar.** Se o catálogo depender muito de busca orgânica e a medição mostrar lentidão em celular, essa página pode voltar a CSS puro, mantendo o MUI na área logada.
 
 ---
 

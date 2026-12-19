@@ -1,9 +1,16 @@
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import { formatCents, type ServiceView } from '@contrata/shared';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import { CategoryCover } from '@/components/category';
+import { EmptyState } from '@/components/empty-state';
 import { apiGet, currentUser } from '@/lib/api';
-import { ServiceForm } from './service-form';
-import { ToggleButton } from './toggle-button';
+import { CATEGORY_LABEL } from '@/lib/labels';
+import { PublishDialog } from './publish-dialog';
+import { ServiceSwitch } from './service-switch';
 
 export const metadata: Metadata = { title: 'Meus serviços' };
 
@@ -13,29 +20,46 @@ export default async function MyServicesPage() {
   if (user.role !== 'PROVIDER') redirect('/');
   const services = await apiGet<ServiceView[]>('/services/mine');
   return (
-    <div className="split">
-      <section>
-        <h1>Meus serviços</h1>
-        {services.length === 0 && <p className="empty">Você ainda não publicou nenhum serviço.</p>}
-        <ul className="rows">
-          {services.map((service) => (
-            <li key={service.id}>
+    <>
+      <Box sx={{ mb: 3, display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between' }}>
+        <Typography variant="h2" component="h1">
+          Meus serviços
+        </Typography>
+        <PublishDialog />
+      </Box>
+      {services.length === 0 && (
+        <EmptyState title="Você ainda não publicou nenhum serviço">
+          Publique o primeiro para começar a receber pedidos.
+        </EmptyState>
+      )}
+      <Stack component="ul" spacing={1.5} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+        {services.map((service) => (
+          <Card key={service.id} component="li" sx={{ display: 'grid', gridTemplateColumns: '88px minmax(0, 1fr)' }}>
+            <Box sx={{ opacity: service.active ? 1 : 0.45 }}>
+              <CategoryCover category={service.category} height={88} />
+            </Box>
+            <Box
+              sx={{
+                p: 2,
+                display: 'grid',
+                gridTemplateColumns: { sm: 'minmax(0, 1fr) auto 150px' },
+                columnGap: 3,
+                rowGap: 0.5,
+                alignItems: 'center',
+              }}
+            >
               <div>
-                <span>
-                  <strong>{service.title}</strong>
-                  <span className="muted">{service.active ? 'Publicado' : 'Pausado'}</span>
-                </span>
-                <span>{formatCents(service.priceCents)}</span>
-                <ToggleButton id={service.id} active={service.active} />
+                <Typography sx={{ fontWeight: 700 }}>{service.title}</Typography>
+                <Typography variant="body2" color="textSecondary">
+                  {CATEGORY_LABEL[service.category]}
+                </Typography>
               </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <aside className="panel">
-        <h2>Publicar serviço</h2>
-        <ServiceForm />
-      </aside>
-    </div>
+              <Typography sx={{ fontWeight: 750 }}>{formatCents(service.priceCents)}</Typography>
+              <ServiceSwitch id={service.id} active={service.active} title={service.title} />
+            </Box>
+          </Card>
+        ))}
+      </Stack>
+    </>
   );
 }

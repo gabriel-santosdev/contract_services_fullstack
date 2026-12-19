@@ -1,4 +1,9 @@
 'use client';
+import Alert from '@mui/material/Alert';
+import Button from '@mui/material/Button';
+import LinearProgress from '@mui/material/LinearProgress';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 import type { ContractView, UserAction } from '@contrata/shared';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
@@ -34,20 +39,27 @@ export function ContractActions({ contract }: { contract: ContractView }) {
       done();
     });
 
+  if (!charging && !error && contract.availableActions.length === 0) return null;
   return (
-    <div className="stack">
-      {charging && <p role="status">Estamos confirmando o pagamento. Esta página se atualiza sozinha.</p>}
+    <Stack spacing={1.5} sx={{ mt: 3 }}>
+      {charging && (
+        <div role="status">
+          <LinearProgress aria-label="Confirmando pagamento" sx={{ mb: 1.5 }} />
+          <Typography variant="body2">Estamos confirmando o pagamento. Esta página se atualiza sozinha.</Typography>
+        </div>
+      )}
       {contract.availableActions.map((action) => (
-        <button
+        <Button
           key={action}
-          className={SECONDARY.includes(action) ? 'secondary' : undefined}
+          variant={SECONDARY.includes(action) ? 'outlined' : 'contained'}
+          size="large"
           disabled={disabled}
           onClick={() => act(action)}
         >
           {ACTION_LABEL[action]}
-        </button>
+        </Button>
       ))}
-      {error && <p role="alert">{error}</p>}
-    </div>
+      {error && <Alert severity="warning">{error}</Alert>}
+    </Stack>
   );
 }

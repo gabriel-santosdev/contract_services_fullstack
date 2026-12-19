@@ -8,11 +8,11 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   DESIGN: 'Design',
   AULAS: 'Aulas',
 };
-export const STATUS: Record<ContractStatus, { label: string; tone: 'wait' | 'bad' | 'good' | 'off' }> = {
+export const STATUS: Record<ContractStatus, { label: string; tone: 'wait' | 'bad' | 'progress' | 'good' | 'off' }> = {
   REQUESTED: { label: 'Aguardando prestador', tone: 'wait' },
   PAYMENT_PENDING: { label: 'Processando pagamento', tone: 'wait' },
   PAYMENT_FAILED: { label: 'Pagamento recusado', tone: 'bad' },
-  ACTIVE: { label: 'Em andamento', tone: 'good' },
+  ACTIVE: { label: 'Em andamento', tone: 'progress' },
   COMPLETED: { label: 'Concluído', tone: 'good' },
   REJECTED: { label: 'Recusado', tone: 'off' },
   CANCELLED: { label: 'Cancelado', tone: 'off' },
